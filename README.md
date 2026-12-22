@@ -11,9 +11,9 @@ It is an interactive app, a set of reusable sliver components, and a tested
 reference for how `Viewport`, `SliverConstraints` and `SliverGeometry`
 actually behave.
 
-> **Status: Phase 1 (foundation) complete.** The app shell, episode explorer,
-> Sliver Inspector, Architecture Explorer and shared components are
-> implemented and tested. Episode demonstrations land in Phases 2–4; see the
+> **Status: Phase 2 in progress.** The app shell, episode explorer, Sliver
+> Inspector, Architecture Explorer and shared components are implemented
+> and tested. Episode 02 (Constraints & Geometry) is implemented; see the
 > [roadmap](docs/ROADMAP.md).
 
 ## Screenshots
@@ -44,9 +44,14 @@ Available now:
   `RenderSliver`, with an interactive viewport and cache-region diagram.
 - **`SliverProbe`** — a reusable `RenderProxySliver` that observes the layout
   protocol of any sliver without affecting it.
+- **Episode 02 laboratory** — a live demonstration of the sliver layout
+  protocol. The viewport sends `SliverConstraints`; a custom `RenderSliver`
+  returns `SliverGeometry`. Inspectors, a mixed `CustomScrollView` and
+  three experiments make `scrollOffset`, `paintExtent` and `layoutExtent`
+  observable. See [docs/episodes/episode_02.md](docs/episodes/episode_02.md).
 
-Planned: the ten episode demonstrations. Nothing in the app pretends to be
-implemented when it is not; unimplemented episodes say so.
+Unimplemented episodes say so. Nothing in the app pretends to be
+implemented when it is not.
 
 ## Requirements
 
@@ -79,7 +84,7 @@ Every demonstration is reachable from the home dashboard. Each episode will
 also ship a standalone entry point under `examples/` when it is implemented:
 
 ```sh
-flutter run -t examples/episode_01/main.dart
+flutter run -t examples/episode_02/main.dart
 ```
 
 ## Architecture
@@ -95,6 +100,7 @@ lib/
   features/
     home/         Dashboard
     episodes/     Episode explorer and per-episode implementations
+      episode_02/ Episode 02 laboratory: protocol, inspectors, experiments
     architecture/ Architecture Explorer
   playground/     Interactive tools (Sliver Inspector)
 test/             Mirrors lib/, plus rendering/ for render object tests
@@ -110,8 +116,8 @@ and [docs/decisions/](docs/decisions/) for the reasoning.
 
 | # | Episode | Difficulty | Status |
 | --- | --- | --- | --- |
-| 01 | Stop Using ListView for Everything — Understanding Flutter Slivers | Intermediate | Planned |
-| 02 | Flutter Sliver Constraints & Geometry Explained Visually | Advanced | Planned |
+| 01 | Stop Using ListView for Everything — Understanding Flutter Slivers | Intermediate | In progress |
+| 02 | Flutter Sliver Constraints & Geometry Explained Visually | Advanced | Complete |
 | 03 | Building a Custom SliverAppBar from Scratch | Advanced | Planned |
 | 04 | CustomScrollView: Combining Complex Scrolling Experiences | Advanced | Planned |
 | 05 | Beyond Collapsing Toolbars — Master SliverPersistentHeader | Advanced | Planned |
@@ -136,6 +142,10 @@ tests:
   boundary geometry, notification timing and controller lifecycle.
 - `test/shared/viewport_schematic_test.dart` — checks the diagram's layout
   model against a real `RenderViewport` at ten scroll offsets.
+- `test/rendering/protocol_geometry_test.dart` and
+  `test/rendering/protocol_sliver_test.dart` — Episode 02 geometry at
+  zero remaining paint extent, scrolled-out content, max paint extent,
+  and the paint/layout split of a pinned sliver.
 
 ## Contributing
 

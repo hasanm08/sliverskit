@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Episode 02 laboratory: live `SliverConstraints` and `SliverGeometry`
+  inspectors, a custom `RenderSliver`, and three visual experiments for
+  scroll offset, paint extent and layout extent.
+- `ProtocolSliver`, `ProtocolGeometry` and `ProtocolRecorder`.
+- Episode notes in `docs/episodes/episode_02.md` and a standalone entry
+  point at `examples/episode_02/main.dart`.
+
 ## [0.1.0] - 2026-12-07
 
 Phase 1: foundation.

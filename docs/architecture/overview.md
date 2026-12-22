@@ -105,8 +105,8 @@ ValueListenableBuilder<SliverSnapshot?>(
   `SliverAppBar` in that viewport, not a separate `AppBar` over a list.
 - The only nested scrollable is the featured strip, which is horizontal
   inside a vertical viewport.
-- The Sliver Inspector places its two scrollables side by side (or stacked),
-  never one inside the other.
+- The Sliver Inspector and the Episode 02 laboratory place their two
+  scrollables side by side (or stacked), never one inside the other.
 - Page width is computed once per layout with a `LayoutBuilder` outside the
   scroll view. A `SliverLayoutBuilder` would rebuild on every scroll offset
   change, since the offset is part of `SliverConstraints`.

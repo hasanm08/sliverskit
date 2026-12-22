@@ -69,6 +69,7 @@ abstract final class EpisodeCatalog {
       ],
       difficulty: EpisodeDifficulty.advanced,
       phase: 2,
+      status: EpisodeStatus.complete,
       topics: <String>[
         'SliverConstraints',
         'SliverGeometry',

@@ -38,6 +38,14 @@ const List<FeaturedDemo> featuredDemos = <FeaturedDemo>[
     icon: Icons.account_tree_outlined,
     routeName: AppRouter.architecture,
   ),
+  FeaturedDemo(
+    title: 'Sliver Laboratory',
+    summary:
+        'Constraints go in, geometry comes out: the sliver layout protocol '
+        'with live inspectors and three experiments.',
+    icon: Icons.straighten_rounded,
+    routeName: '/episode/2',
+  ),
 ];
 
 /// A horizontally scrolling strip of [FeaturedDemo] cards.

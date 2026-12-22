@@ -10,7 +10,7 @@ import 'package:sliverskit/shared/models/episode_catalog.dart';
 import '../support/pump.dart';
 
 void main() {
-  final Episode episode = EpisodeCatalog.byNumber(2)!;
+  final Episode episode = EpisodeCatalog.byNumber(3)!;
 
   // A tall surface keeps every section on stage for the finders.
   const Size tall = Size(800, 3000);
@@ -21,7 +21,7 @@ void main() {
     setSurfaceSize(tester, tall);
     await pumpPage(tester, EpisodePage(episode: episode));
 
-    expect(find.text('Episode 02'), findsOneWidget);
+    expect(find.text('Episode 03'), findsOneWidget);
     expect(find.text(episode.title), findsOneWidget);
     expect(find.text(episode.description), findsOneWidget);
     expect(find.text(episode.difficulty.label), findsOneWidget);
@@ -42,7 +42,7 @@ void main() {
     expect(
       EpisodeDemos.of(episode.number),
       isNull,
-      reason: 'update this test when episode 2 is implemented',
+      reason: 'update this test when episode 3 is implemented',
     );
     await pumpPage(tester, EpisodePage(episode: episode));
 
@@ -75,18 +75,18 @@ void main() {
     setSurfaceSize(tester, tall);
     await pumpPage(tester, EpisodePage(episode: episode));
 
+    await tester.tap(find.text('Episode 04'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<EpisodePage>(find.byType(EpisodePage)).episode.number,
+      4,
+    );
+
     await tester.tap(find.text('Episode 03'));
     await tester.pumpAndSettle();
     expect(
       tester.widget<EpisodePage>(find.byType(EpisodePage)).episode.number,
       3,
-    );
-
-    await tester.tap(find.text('Episode 02'));
-    await tester.pumpAndSettle();
-    expect(
-      tester.widget<EpisodePage>(find.byType(EpisodePage)).episode.number,
-      2,
     );
   });
 

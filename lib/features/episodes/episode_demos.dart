@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'episode_01/episode_01_page.dart';
+import 'episode_02/episode_02_page.dart';
 
 /// Registry of the live demonstration for each implemented episode.
 ///
@@ -10,6 +11,7 @@ import 'episode_01/episode_01_page.dart';
 abstract final class EpisodeDemos {
   static final Map<int, WidgetBuilder> _builders = <int, WidgetBuilder>{
     1: (context) => const Episode01Page(),
+    2: (context) => const Episode02Page(),
   };
 
   /// The demo builder for episode [number], or null when the episode has
