@@ -1,0 +1,23 @@
+name: sliverskit
+description: "SliversKit: an engineering laboratory for Flutter's sliver and viewport architecture. Companion codebase for the FlowForge series."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Material moved out of the framework: package:flutter/material.dart is
+  # deprecated since Flutter 3.47 in favor of package:material_ui.
+  material_ui: ^1.12.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
