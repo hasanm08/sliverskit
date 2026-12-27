@@ -49,7 +49,8 @@ numbers render a not-found page.
 `EpisodeCatalog.episodes` is the single source of truth for the dashboard,
 the explorer, search and progress. `EpisodeDemos` maps an episode number to
 its demo builder. An episode with no entry shows "Not implemented yet", so
-the UI cannot claim more than the code delivers.
+the UI cannot claim more than the code delivers. Episode 03 lives in
+`features/episodes/episode_03/` and is launched like every other demo.
 
 ## Reusable components
 
@@ -105,6 +106,10 @@ ValueListenableBuilder<SliverSnapshot?>(
   `SliverAppBar` in that viewport, not a separate `AppBar` over a list.
 - The only nested scrollable is the featured strip, which is horizontal
   inside a vertical viewport.
+- Episode 03 is the coordinated exception: `NestedScrollView` owns an
+  outer app bar position and an inner tab position. Inner lists inherit
+  the nested controller and use `SliverOverlapInjector`. They do not set
+  their own `ScrollController` and they do not use `shrinkWrap`.
 - The Sliver Inspector and the Episode 02 laboratory place their two
   scrollables side by side (or stacked), never one inside the other.
 - Page width is computed once per layout with a `LayoutBuilder` outside the

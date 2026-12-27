@@ -13,8 +13,8 @@ actually behave.
 
 > **Status: Phase 2 in progress.** The app shell, episode explorer, Sliver
 > Inspector, Architecture Explorer and shared components are implemented
-> and tested. Episode 02 (Constraints & Geometry) is implemented; see the
-> [roadmap](docs/ROADMAP.md).
+> and tested. Episode 02 (Constraints & Geometry) and Episode 03 (Nested
+> Discovery UI) are implemented; see the [roadmap](docs/ROADMAP.md).
 
 ## Screenshots
 
@@ -49,6 +49,11 @@ Available now:
   returns `SliverGeometry`. Inspectors, a mixed `CustomScrollView` and
   three experiments make `scrollOffset`, `paintExtent` and `layoutExtent`
   observable. See [docs/episodes/episode_02.md](docs/episodes/episode_02.md).
+- **Episode 03 discovery dashboard** — Lumen, a NestedScrollView product
+  surface. A collapsing `SliverAppBar` with pinned tabs, three
+  independently scrolling tabs built from ordinary widgets in
+  `SliverToBoxAdapter`, and overlap handled by absorber and injector. See
+  [docs/episodes/episode_03.md](docs/episodes/episode_03.md).
 
 Unimplemented episodes say so. Nothing in the app pretends to be
 implemented when it is not.
@@ -85,6 +90,7 @@ also ship a standalone entry point under `examples/` when it is implemented:
 
 ```sh
 flutter run -t examples/episode_02/main.dart
+flutter run -t examples/episode_03/main.dart
 ```
 
 ## Architecture
@@ -101,6 +107,7 @@ lib/
     home/         Dashboard
     episodes/     Episode explorer and per-episode implementations
       episode_02/ Episode 02 laboratory: protocol, inspectors, experiments
+      episode_03/ Episode 03 discovery dashboard: NestedScrollView and overlap
     architecture/ Architecture Explorer
   playground/     Interactive tools (Sliver Inspector)
 test/             Mirrors lib/, plus rendering/ for render object tests
@@ -118,7 +125,7 @@ and [docs/decisions/](docs/decisions/) for the reasoning.
 | --- | --- | --- | --- |
 | 01 | Stop Using ListView for Everything — Understanding Flutter Slivers | Intermediate | In progress |
 | 02 | Flutter Sliver Constraints & Geometry Explained Visually | Advanced | Complete |
-| 03 | Building a Custom SliverAppBar from Scratch | Advanced | Planned |
+| 03 | Build a Fancy Scrolling UI with NestedScrollView & SliverToBoxAdapter | Advanced | Complete |
 | 04 | CustomScrollView: Combining Complex Scrolling Experiences | Advanced | Planned |
 | 05 | Beyond Collapsing Toolbars — Master SliverPersistentHeader | Advanced | Planned |
 | 06 | Building a Pinterest-Style Feed with Flutter Slivers | Advanced | Planned |

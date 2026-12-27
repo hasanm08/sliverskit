@@ -104,35 +104,51 @@ abstract final class EpisodeCatalog {
     ),
     Episode(
       number: 3,
-      title: 'Building a Custom SliverAppBar from Scratch',
-      shortTitle: 'Custom SliverAppBar',
+      title: 'Build a Fancy Scrolling UI with NestedScrollView & SliverToBoxAdapter',
+      shortTitle: 'Nested Discovery UI',
       description:
-          'Rebuild the collapsing app bar from its parts to learn what '
-          'pinned, floating and snap really mean.',
+          'A premium discovery dashboard that composes NestedScrollView, '
+          'SliverAppBar, pinned tabs and ordinary widgets without a custom '
+          'RenderSliver.',
       objectives: <String>[
-        'Drive a header from shrinkOffset instead of animation controllers.',
-        'Implement pinned, floating and snapping configurations.',
-        'Compare a custom header with the built-in SliverAppBar.',
+        'Coordinate an outer header and inner tab lists with NestedScrollView.',
+        'Place ordinary widgets in a scroll view with SliverToBoxAdapter.',
+        'Keep pinned headers from covering tab content with overlap absorber '
+            'and injector.',
       ],
       difficulty: EpisodeDifficulty.advanced,
       phase: 2,
+      status: EpisodeStatus.complete,
       topics: <String>[
+        'NestedScrollView',
         'SliverAppBar',
-        'FlexibleSpaceBar',
+        'SliverToBoxAdapter',
+        'SliverOverlapAbsorber',
+        'SliverOverlapInjector',
+        'SliverPersistentHeader',
+        'TabBar',
+        'TabBarView',
         'pinned',
-        'floating',
-        'snap',
-        'collapsing header',
-        'shrinkOffset',
       ],
       architectureNotes: <ArchitectureNote>[
         ArchitectureNote(
-          heading: 'SliverAppBar is a persistent header',
+          heading: 'Two scroll positions, one gesture',
           body:
-              'SliverAppBar is a StatefulWidget that builds a '
-              'SliverPersistentHeader with a private delegate. The collapse '
-              'is not an animation: the header is rebuilt with the current '
-              'shrinkOffset, and every visual change is a function of it.',
+              'NestedScrollView owns an outer position for the header and an '
+              'inner position for the body. Dragging first moves the outer '
+              'header; once the header is collapsed, the inner tab list '
+              'scrolls. NestedScrollView keeps those positions in sync so a '
+              'fling on the inner list can re-expand the app bar.',
+        ),
+        ArchitectureNote(
+          heading: 'Pinned headers overlap the inner body',
+          body:
+              'A pinned sliver reports a layout extent that falls to zero '
+              'while it keeps painting. The inner viewport therefore slides '
+              'under the collapsed app bar and the tab bar. '
+              'SliverOverlapAbsorber records that obstruction and '
+              'SliverOverlapInjector inserts the matching gap at the top of '
+              'each tab.',
         ),
       ],
     ),

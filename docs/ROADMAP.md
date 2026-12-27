@@ -22,13 +22,15 @@ change that completes an item.
 
 - [ ] Episode 01 — Understanding Slivers
 - [x] Episode 02 — Constraints & Geometry
-- [ ] Episode 03 — Custom SliverAppBar
+- [x] Episode 03 — NestedScrollView discovery dashboard
 - [ ] Episode 04 — CustomScrollView Mastery
 - [ ] Episode 05 — SliverPersistentHeader
 - [x] `examples/episode_02` entry point
-- [ ] `examples/episode_01`, `examples/episode_03` … `examples/episode_05` entry points
+- [x] `examples/episode_03` entry point
+- [ ] `examples/episode_01`, `examples/episode_04` … `examples/episode_05` entry points
 - [x] `docs/episodes/episode_02.md`
-- [ ] `docs/episodes/episode_01.md`, `episode_03.md` … `episode_05.md`
+- [x] `docs/episodes/episode_03.md`
+- [ ] `docs/episodes/episode_01.md`, `episode_04.md` … `episode_05.md`
 
 ## Phase 3 — Advanced rendering
 

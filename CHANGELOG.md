@@ -7,6 +7,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Episode 03 discovery dashboard: NestedScrollView, collapsing
+  SliverAppBar, SliverToBoxAdapter sections, pinned tabs, and overlap
+  absorber/injector handling for inner tab lists.
+- Episode notes in `docs/episodes/episode_03.md` and a standalone entry
+  point at `examples/episode_03/main.dart`.
 - Episode 02 laboratory: live `SliverConstraints` and `SliverGeometry`
   inspectors, a custom `RenderSliver`, and three visual experiments for
   scroll offset, paint extent and layout extent.

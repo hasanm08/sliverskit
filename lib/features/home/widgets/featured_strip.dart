@@ -46,6 +46,14 @@ const List<FeaturedDemo> featuredDemos = <FeaturedDemo>[
     icon: Icons.straighten_rounded,
     routeName: '/episode/2',
   ),
+  FeaturedDemo(
+    title: 'Lumen Discovery',
+    summary:
+        'A NestedScrollView dashboard: collapsing header, ordinary widgets '
+        'in slivers, and pinned tabs over coordinated inner lists.',
+    icon: Icons.auto_awesome_rounded,
+    routeName: '/episode/3',
+  ),
 ];
 
 /// A horizontally scrolling strip of [FeaturedDemo] cards.

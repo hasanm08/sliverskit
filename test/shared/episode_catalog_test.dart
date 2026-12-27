@@ -51,13 +51,13 @@ void main() {
     });
 
     test('matches is case-insensitive across title and topics', () {
-      expect(episode.matches('sliverappbar'), isTrue);
-      expect(episode.matches('SNAP'), isTrue);
+      expect(episode.matches('nestedscrollview'), isTrue);
+      expect(episode.matches('OVERLAP'), isTrue);
       expect(episode.matches('masonry'), isFalse);
     });
 
     test('matches requires every term', () {
-      expect(episode.matches('pinned floating'), isTrue);
+      expect(episode.matches('pinned overlap'), isTrue);
       expect(episode.matches('pinned masonry'), isFalse);
     });
 

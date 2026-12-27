@@ -29,7 +29,7 @@ void main() {
     expect(find.text(AppInfo.name), findsOneWidget);
     expect(find.text(AppInfo.tagline), findsOneWidget);
     expect(find.byType(ProgressOverview), findsOneWidget);
-    expect(find.text('1 / 10'), findsOneWidget);
+    expect(find.text('2 / 10'), findsOneWidget);
     expect(find.byType(FeaturedStrip), findsOneWidget);
     expect(find.text('Sliver Inspector'), findsOneWidget);
   });
